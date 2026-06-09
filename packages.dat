@@ -1,0 +1,196 @@
+### Package list
+
+# Base System and Kernels
+base                    : official_repos : install_this : lvl_1  # Minimal package set to define a basic Arch Linux installation
+base-devel              : official_repos : install_this : lvl_1  # Group with basic developer packages
+linux                   : official_repos : skip_install : lvl_1  # The Linux kernel and modules
+linux-headers           : official_repos : skip_install : lvl_1  # Header files and scripts for building modules for Linux kernel
+linux-lts               : official_repos : install_this : lvl_1  # The Linux-lts kernel and modules
+linux-lts-headers       : official_repos : install_this : lvl_1  # Header files and scripts for building modules for Linux-lts kernel
+linux-firmware          : official_repos : skip_install : lvl_1  # Firmware files for Linux (Essential for Wi-Fi/GPU/Sound)
+
+# Bootloader and Firmware
+intel-ucode             : official_repos : install_this : lvl_1  # Microcode updates for Intel CPUs
+amd-ucode               : official_repos : skip_install : lvl_1  # Microcode updates for AMD CPUs
+efibootmgr              : official_repos : install_this : lvl_1  # Tool to manage EFI boot entries (for systemd-boot)
+grub                    : official_repos : skip_install : lvl_2  # GRUB bootloader (Alternative)
+
+# Login Display Manager
+greetd                  : official_repos : install_this : lvl_2  # A minimal and flexible login daemon
+greetd-tuigreet         : official_repos : install_this : lvl_2  # A console UI greeter for greetd
+sysc-greet              : aur_repository : skip_install : lvl_2  # Graphical console greeter for greetd with ASCII art and themes
+
+# Wayland Core/Utilities and X server Compatibility
+hyprland                : official_repos : install_this : lvl_2  # A dynamic tiling Wayland compositor based on wlroots
+xorg-xwayland           : official_repos : install_this : lvl_2  # Xwayland X server (Correct package name)
+wl-clipboard            : official_repos : install_this : lvl_2  # Command-line copy/paste utilities for Wayland
+cliphist                : official_repos : install_this : lvl_2  # A clipboard history manager for Wayland
+grim                    : official_repos : install_this : lvl_2  # A screenshot utility for Wayland
+slurp                   : official_repos : install_this : lvl_2  # A utility to select a region on a Wayland compositor
+swappy                  : official_repos : install_this : lvl_2  # A Wayland native snapshot editing tool, inspired by Snappy on macOS
+wf-recorder             : official_repos : install_this : lvl_2  # A utility for screen recording of wlroots-based compositors
+hyprpicker              : official_repos : install_this : lvl_2  # A wlroots-compatible color picker for Hyprland
+hyprlock                : official_repos : install_this : lvl_2  # Hyprland's GPU-accelerated screen locker
+wshowkeys-git           : aur_repository : skip_install : lvl_3  # Displays keys being pressed on a Wayland session
+arch-install-scripts    : official_repos : install_this : lvl_2  # Scripts for Arch Linux installation (pacstrap, arch-chroot)
+
+# Graphic and Input Drivers
+mesa                    : official_repos : install_this : lvl_2  # An open-source implementation of the OpenGL specification
+libinput                : official_repos : install_this : lvl_2  # Generic input event library for Wayland
+xf86-input-libinput     : official_repos : install_this : lvl_2  # X.Org libinput driver (for XWayland)
+vulkan-radeon           : official_repos : skip_install : lvl_2  # Radeon's Vulkan mesa driver
+vulkan-intel            : official_repos : skip_install : lvl_2  # Intel's Vulkan mesa driver
+nvidia-dkms             : official_repos : skip_install : lvl_2  # NVIDIA DKMS driver (Proprietary)
+
+# Core System Utilities and Daemons
+sudo                    : official_repos : install_this : lvl_1  # Give certain users the ability to run commands as root
+firewalld               : official_repos : install_this : lvl_2  # Modern, dynamic firewall daemon
+chrony                  : official_repos : install_this : lvl_2  # Lightweight NTP client to keep the system clock synced
+tlp                     : official_repos : install_this : lvl_2  # Optimize laptop battery life
+lm_sensors              : official_repos : install_this : lvl_2  # Collection of user space tools for general SMBus access and hardware monitoring
+zram-generator          : official_repos : install_this : lvl_2  # Systemd unit generator for zram swap devices
+
+# Shell
+zsh                          : official_repos : install_this : lvl_2  # A very advanced and programmable command interpreter (shell) for UNIX
+zsh-autosuggestions          : official_repos : install_this : lvl_2  # Fish-like autosuggestions for zsh
+zsh-syntax-highlighting      : official_repos : install_this : lvl_2  # Fish shell like syntax highlighting for Zsh
+zsh-history-substring-search : official_repos : install_this : lvl_2  # Search history by typing prefix + Arrow keys
+starship                     : official_repos : install_this : lvl_2  # The minimal, blazing-fast, and infinitely customizable prompt for any shell
+
+# Terminal Emulators
+kitty                   : official_repos : install_this : lvl_2  # A fast, feature-rich, GPU based terminal emulator
+foot                    : official_repos : install_this : lvl_2  # A fast, lightweight and minimalistic Wayland terminal emulator
+tmux                    : official_repos : skip_install : lvl_2  # A terminal multiplexer
+
+# Compilers and Development Toolkit
+gcc                     : official_repos : install_this : lvl_2  # The GNU Compiler Collection - C and C++ frontends
+gcc-fortran             : official_repos : install_this : lvl_2  # Fortran front-end for GCC
+rust                    : official_repos : install_this : lvl_2  # Rust compiler (required for Avante backend)
+nodejs                  : official_repos : install_this : lvl_2  # Javascript runtime (required for Neovim LSPs)
+npm                     : official_repos : install_this : lvl_2  # Node package manager (required for Neovim plugins)
+python                  : official_repos : install_this : lvl_2  # Next generation of the python high-level scripting language
+python-pynvim           : official_repos : install_this : lvl_2  # Python client for Neovim (Critical for UltiSnips/plugins)
+ipython                 : official_repos : install_this : lvl_2  # An enhanced Interactive Python shell
+python-scipy            : official_repos : install_this : lvl_3  # SciPy is open-source software for mathematics, science, and engineering
+python-matplotlib       : official_repos : install_this : lvl_3  # A python plotting library, making publication quality plots
+python-numpy            : official_repos : install_this : lvl_3  # Scientific tools for Python
+python-lxml             : official_repos : install_this : lvl_3  # Python3 binding for the libxml2 and libxslt libraries
+python-beautifulsoup4   : official_repos : install_this : lvl_3  # A Python HTML/XML parser designed for quick turnaround projects like screen-scraping
+python-adblock          : official_repos : skip_install : lvl_4  # Brave's adblock library in Python
+
+# Pacman and AUR Utilities
+reflector               : official_repos : install_this : lvl_2  # A script to retrieve and filter the latest Pacman mirror list
+pacman-contrib          : official_repos : install_this : lvl_2  # Contributed scripts and tools for pacman systems
+pkgfile                 : official_repos : install_this : lvl_2  # A pacman .files metadata explorer
+pkgstats                : official_repos : skip_install : lvl_3  # Submit a list of installed packages to the Arch Linux project
+informant               : aur_repository : skip_install : lvl_3  # An Arch Linux News reader and pacman hook
+
+# Sound and Audio
+pipewire                : official_repos : install_this : lvl_2  # Low-latency audio/video server
+pipewire-pulse          : official_repos : install_this : lvl_2  # Low-latency audio/video server (PulseAudio replacement)
+pipewire-alsa           : official_repos : install_this : lvl_2  # Low-latency audio/video server (ALSA configuration)
+pipewire-jack           : official_repos : install_this : lvl_2  # Low-latency audio/video server (JACK replacement)
+wireplumber             : official_repos : install_this : lvl_2  # Session manager for PipeWire
+portaudio               : official_repos : install_this : lvl_2  # A free, cross-platform, open source, audio I/O library
+
+# Internet Browsers and Tools
+networkmanager          : official_repos : install_this : lvl_1  # Network connection manager and user applications
+nm-connection-editor    : official_repos : install_this : lvl_1  # NetworkManager GUI connection editor and widgets
+network-manager-applet  : official_repos : install_this : lvl_1  # Applet for managing network connections
+iwd                     : official_repos : install_this : lvl_1  # Wireless daemon for Linux
+curl                    : official_repos : install_this : lvl_1  # An URL retrieval utility and library
+wget                    : official_repos : install_this : lvl_1  # Network utility to retrieve files from the Web
+qutebrowser             : official_repos : install_this : lvl_2  # A keyboard-driven, vim-like browser based on PyQt5 and QtWebEngine
+speedtest-cli           : official_repos : install_this : lvl_3  # Command line interface for testing internet bandwidth using speedtest.net
+firefox                 : official_repos : install_this : lvl_4  # Standalone web browser from mozilla.org
+elinks                  : official_repos : skip_install : lvl_4  # An advanced and well-established feature-rich text mode web browser
+w3m                     : official_repos : skip_install : lvl_4  # Text-based Web browser as well as pager
+
+# File Managers and Utilities
+yazi                    : official_repos : install_this : lvl_2  # A blazing fast terminal file manager, written in Rust
+ffmpegthumbnailer       : official_repos : install_this : lvl_2  # Lightweight video thumbnailer that can be used by file managers
+pcmanfm-qt              : official_repos : install_this : lvl_4  # Lightweight Qt file manager (replaces Nemo/Nautilus, shares Qt deps)
+gvfs                    : official_repos : install_this : lvl_2  # Virtual filesystem implementation for GIO
+gparted                 : official_repos : install_this : lvl_2  # A free, open source, and cross-platform media player (Essential GUI)
+dosfstools              : official_repos : install_this : lvl_2  # DOS filesystem utilities
+ntfs-3g                 : official_repos : install_this : lvl_2  # NTFS filesystem driver and utilities
+exfatprogs              : official_repos : install_this : lvl_2  # Modern exFAT filesystem utilities (for USBs/SD cards)
+
+# Archive Utilities
+7zip                    : official_repos : install_this : lvl_2  # Command-line file archiver with high compression ratio
+unrar                   : official_repos : install_this : lvl_2  # The RAR uncompression program
+unzip                   : official_repos : install_this : lvl_2  # For extracting and viewing files in .zip archives
+xarchiver               : official_repos : skip_install : lvl_3  # GTK+ frontend to various command line archivers (GTK Backup)
+
+# Text Editors
+neovim                  : official_repos : install_this : lvl_2  # Fork of Vim aiming to improve user experience, plugins, and GUIs
+code                    : official_repos : skip_install : lvl_4  # The Open Source build of Visual Studio Code (vscode) editor
+
+# Version Control Systems
+git                     : official_repos : install_this : lvl_1  # The fast distributed version control system
+
+# Document Apps and Utilities
+zathura                 : official_repos : install_this : lvl_2  # Minimalistic document viewer
+zathura-pdf-mupdf       : official_repos : install_this : lvl_2  # PDF support for Zathura (using MuPDF)
+zathura-cb              : official_repos : install_this : lvl_2  # Adds comic book support to zathura
+zathura-djvu            : official_repos : install_this : lvl_2  # DjVu support for Zathura
+zathura-ps              : official_repos : skip_install : lvl_3  # PostScript support
+djvulibre               : official_repos : install_this : lvl_2  # Suite to create, manipulate and view DjVu documents
+sioyek                  : aur_repository : install_this : lvl_3  # A PDF viewer designed for reading academic papers and technical books
+pandoc-cli              : official_repos : install_this : lvl_3  # Conversion between markup formats
+pdfpc                   : official_repos : install_this : lvl_3  # pdf presentation console
+pdftk                   : official_repos : install_this : lvl_3  # Command-line tool for working with PDFs
+pdfarranger             : official_repos : install_this : lvl_3  # Helps merge or split PDF documents and rotate, crop and rearrange pages
+diffpdf                 : official_repos : install_this : lvl_3  # Diffing pdf files visually or textually
+calibre                 : official_repos : skip_install : lvl_4  # Ebook management application
+
+# LaTeX
+texlive-basic           : official_repos : install_this : lvl_3  # Modern TeX Live meta-package (replaces old groups)
+texlive-latex           : official_repos : install_this : lvl_3  # Modern TeX Live meta-package (replaces old groups)
+texlive-meta            : official_repos : install_this : lvl_4  # Modern TeX Live meta-package (replaces old groups)
+texlive-langgreek       : official_repos : install_this : lvl_4  # TeX Live - Fonts and support for typesetting Greek
+biber                   : official_repos : install_this : lvl_4  # A Unicode-capable BibTeX replacement for biblatex users
+ctags                   : official_repos : install_this : lvl_4  # Generates an index (or tag) file of names found in source and header files -- for VimTex
+highlight               : official_repos : install_this : lvl_4  # Fast and flexible source code highlighter (CLI version) -- for VimTex
+xdotool                 : official_repos : skip_install : lvl_4  # X11 automation tool (Warning: Limited functionality on Wayland)
+
+# Fonts
+terminus-font           : official_repos : install_this : lvl_2  # Monospace bitmap font (for X11 and console)
+ttf-jetbrains-mono      : official_repos : install_this : lvl_3  # Typeface for developers
+noto-fonts              : official_repos : install_this : lvl_3  # Google Noto TTF fonts
+noto-fonts-emoji        : official_repos : install_this : lvl_3  # Google Nsoto emoji fonts
+
+# System Utilities (Monitors, Controls, etc.)
+btop                    : official_repos : install_this : lvl_2  # A modern and colorful TUI terminal-based resource monitor
+polkit-kde-agent        : official_repos : install_this : lvl_2  # A Polkit authentication agent for KDE (Works for Qt)
+acpi                    : official_repos : install_this : lvl_2  # Client for battery, power, and thermal readings
+pamixer                 : official_repos : install_this : lvl_2  # Pulseaudio command line mixer (for volume keybinds)
+pulsemixer              : official_repos : install_this : lvl_2  # CLI and TUI mixer for PulseAudio and PipeWire
+brightnessctl           : official_repos : install_this : lvl_2  # Read and control device brightness
+tree                    : official_repos : install_this : lvl_2  # A directory listing program displaying a depth indented list of files
+fd                      : official_repos : install_this : lvl_2  # Simple, fast and user-friendly alternative to find
+plocate                 : official_repos : install_this : lvl_2  # Alternative to locate, faster and compatible with mlocate's database
+usbutils                : official_repos : install_this : lvl_2  # USB Device Utilities
+zbar                    : official_repos : install_this : lvl_2  # Application and library for reading bar codes from various sources
+CoBang                  : aur_repository : install_this : lvl_2  # A simple QR-code scanner desktop application for Wayland
+battop                  : aur_repository : skip_install : lvl_3  # Interactive batteries viewer
+
+# Bluetooth Utilities
+bluez                   : official_repos : install_this : lvl_2  # Daemons for the bluetooth protocol stack
+bluez-utils             : official_repos : install_this : lvl_2  # Development and debugging utilities for the bluetooth protocol stack
+blueman                 : official_repos : install_this : lvl_2  # GTK+ Bluetooth Manager (Backup GUI)
+bluetuith               : aur_repository : install_this : lvl_2  # Provides a Bluetooth manager via a Terminal User Interface
+
+# Media
+nsxiv                   : official_repos : install_this : lvl_3  # Simple (suckless) X image viewer
+mpd                     : official_repos : install_this : lvl_3  # A flexible, powerful, server-side application for playing music
+ncmpcpp                 : official_repos : install_this : lvl_3  # An ncurses client for the Music Player Daemon (mpd)
+mpv                     : official_repos : install_this : lvl_4  # A free, open source, and cross-platform media player
+
+# Modern CLI Tools
+ripgrep                 : official_repos : install_this : lvl_2  # Replaces grep. Fast searching (Essential for Telescope)
+eza                     : official_repos : install_this : lvl_2  # Replaces ls. Adds icons, git status, and colors
+bat                     : official_repos : install_this : lvl_2  # Replaces cat. Adds syntax highlighting and paging
+zoxide                  : official_repos : install_this : lvl_2  # Replaces cd. Smart directory jumping
+fzf                     : official_repos : install_this : lvl_2  # Command-line fuzzy finder (Ctrl+R history search)
+fastfetch               : official_repos : install_this : lvl_2  # description
