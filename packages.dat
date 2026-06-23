@@ -20,7 +20,7 @@ greetd                  : official_repos : install_this : lvl_2  # A minimal and
 greetd-tuigreet         : official_repos : install_this : lvl_2  # A console UI greeter for greetd
 sysc-greet              : aur_repository : skip_install : lvl_2  # Graphical console greeter for greetd with ASCII art and themes
 
-# Wayland Core/Utilities and X server Compatibility
+# Wayland Core/Utilities and X Server Compatibility
 hyprland                : official_repos : install_this : lvl_2  # A dynamic tiling Wayland compositor based on wlroots
 xorg-xwayland           : official_repos : install_this : lvl_2  # Xwayland X server (Correct package name)
 wl-clipboard            : official_repos : install_this : lvl_2  # Command-line copy/paste utilities for Wayland
@@ -84,6 +84,14 @@ pacman-contrib          : official_repos : install_this : lvl_2  # Contributed s
 pkgfile                 : official_repos : install_this : lvl_2  # A pacman .files metadata explorer
 pkgstats                : official_repos : skip_install : lvl_3  # Submit a list of installed packages to the Arch Linux project
 informant               : aur_repository : skip_install : lvl_3  # An Arch Linux News reader and pacman hook
+
+# Theming and Aesthetics
+python-pywal16          : aur_repository : install_this : lvl_2  # Generate and change color-schemes on the fly (fork that uses 16 colors)
+wpgtk                   : aur_repository : skip_install : lvl_2  # A GUI for pywal with theme managing and editing
+swww                    : official_repos : install_this : lvl_2  # A Wayland wallpaper daemon, with support for animated GIFs
+awww-git                : aur_repository : skip_install : lvl_2  # Efficient animated wallpaper daemon for Wayland, controlled at runtime
+imagemagick             : official_repos : install_this : lvl_2  # An image viewing/manipulation program
+quickshell              : official_repos : install_this : lvl_2  # A Wayland shell and widget toolkit
 
 # Sound and Audio
 pipewire                : official_repos : install_this : lvl_2  # Low-latency audio/video server
@@ -154,13 +162,25 @@ ctags                   : official_repos : install_this : lvl_4  # Generates an 
 highlight               : official_repos : install_this : lvl_4  # Fast and flexible source code highlighter (CLI version) -- for VimTex
 xdotool                 : official_repos : skip_install : lvl_4  # X11 automation tool (Warning: Limited functionality on Wayland)
 
+# Spell Checkers
+hunspell                : official_repos : install_this : lvl_2  # Spell checker and morphological analyzer library and program
+hunspell-en_gb          : official_repos : install_this : lvl_2  # GB English hunspell dictionaries
+hunspell-en_us          : official_repos : install_this : lvl_2  # US English hunspell dictionaries
+hunspell-el             : official_repos : install_this : lvl_2  # Greek hunspell dictionary
+
 # Fonts
 terminus-font           : official_repos : install_this : lvl_2  # Monospace bitmap font (for X11 and console)
 ttf-jetbrains-mono      : official_repos : install_this : lvl_3  # Typeface for developers
+maplemono-ttf           : aur_repository : skip_install : lvl_3  # Open source monospace font with round corner, ligatures and Nerd-Font for IDE and command line
+ttf-firacode-nerd       : official_repos : skip_install : lvl_3  # Patched font Fira (Fura) Code from nerd fonts library
 noto-fonts              : official_repos : install_this : lvl_3  # Google Noto TTF fonts
 noto-fonts-emoji        : official_repos : install_this : lvl_3  # Google Nsoto emoji fonts
 
-# System Utilities (Monitors, Controls, etc.)
+# Icon Themes
+adwaita-icon-theme          : official_repos : install_this : lvl_2  # GNOME standard icons
+numix-circle-icon-theme-git : aur_repository : skip_install : lvl_3  # Circle icon theme from the Numix project
+
+# System Utilities
 btop                    : official_repos : install_this : lvl_2  # A modern and colorful TUI terminal-based resource monitor
 polkit-kde-agent        : official_repos : install_this : lvl_2  # A Polkit authentication agent for KDE (Works for Qt)
 acpi                    : official_repos : install_this : lvl_2  # Client for battery, power, and thermal readings
@@ -185,7 +205,12 @@ bluetuith               : aur_repository : install_this : lvl_2  # Provides a Bl
 nsxiv                   : official_repos : install_this : lvl_3  # Simple (suckless) X image viewer
 mpd                     : official_repos : install_this : lvl_3  # A flexible, powerful, server-side application for playing music
 ncmpcpp                 : official_repos : install_this : lvl_3  # An ncurses client for the Music Player Daemon (mpd)
+cava                    : official_repos : install_this : lvl_3  # A bar spectrum audio visualizer for the terminal
 mpv                     : official_repos : install_this : lvl_4  # A free, open source, and cross-platform media player
+spotifyd                : official_repos : skip_install : lvl_4  # Lightweight spotify streaming daemon with spotify connect support
+spotify-tui             : aur_repository : skip_install : lvl_4  # Spotify client for the terminal written in Rust
+spotify                 : aur_repository : skip_install : lvl_4  # Spotify music client
+subliminal              : aur_repository : skip_install : lvl_4  # Python library and CLI tool for searching and downloading subtitles
 
 # Modern CLI Tools
 ripgrep                 : official_repos : install_this : lvl_2  # Replaces grep. Fast searching (Essential for Telescope)
@@ -194,3 +219,25 @@ bat                     : official_repos : install_this : lvl_2  # Replaces cat.
 zoxide                  : official_repos : install_this : lvl_2  # Replaces cd. Smart directory jumping
 fzf                     : official_repos : install_this : lvl_2  # Command-line fuzzy finder (Ctrl+R history search)
 fastfetch               : official_repos : install_this : lvl_2  # description
+
+# Other Applications
+rsync                   : official_repos : install_this : lvl_2  # A file transfer program to keep remote files in sync
+openvpn                 : official_repos : install_this : lvl_2  # An easy-to-use, robust and highly configurable VPN
+networkmanager-openvpn  : official_repos : install_this : lvl_2  # NetworkManager VPN plugin for OpenVPN
+calcurse                : official_repos : install_this : lvl_3  # A text-based personal organizer
+remind                  : official_repos : install_this : lvl_3  # A sophisticated calendar and alarm program
+cups                    : official_repos : install_this : lvl_3  # the CUPS Printing System - daemon package
+nss-mdns                : official_repos : skip_install : lvl_4  # glibc plugin providing host name resolution via mDNS
+transmission-gtk        : official_repos : skip_install : lvl_4  # Fast, easy, and free BitTorrent client (GTK+ GUI)
+irssi                   : official_repos : skip_install : lvl_4  # Modular text mode IRC client with Perl scripting
+dropbox                 : aur_repository : skip_install : lvl_4  # A free service that lets you bring your photos, docs, and videos anywhere
+android-file-transfer   : official_repos : skip_install : lvl_4  # Android MTP client with minimalistic UI
+android-udev            : official_repos : skip_install : lvl_4  # Udev rules to connect Android devices to your linux box
+
+# For Fun
+fortune-mod             : official_repos : install_this : lvl_3  # The Fortune Cookie Program from BSD games
+cowsay                  : official_repos : install_this : lvl_3  # Configurable talking cow (and a few other creatures)
+cmatrix                 : official_repos : install_this : lvl_3  # A curses-based scrolling 'Matrix'-like screen
+asciiquarium            : official_repos : install_this : lvl_3  # An aquarium/sea animation in ASCII art
+lolcat                  : official_repos : install_this : lvl_3  # A colourful alternative to cat
+figlet                  : official_repos : install_this : lvl_3  # A program for making large letters out of ordinary text
