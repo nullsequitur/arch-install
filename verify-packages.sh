@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
+# verify-packages.sh
+# Verifier script
+# Part of the arch-install project:  nullsequitur@github
 
 # Help Function
 _vp_show_help() {
   echo "verify-packages.sh"
   echo ""
-  echo "Verifies that the packages listed in package-lists.sh (and selected by the user)"
+  echo "Verifies that the packages parsed by package-lists.sh (user selection of the packages.dat database)"
   echo "are actually available in the Official Repositories or AUR."
   echo ""
-  echo "Usage: bash verify-packages.sh"
-  echo "   or: source verify-packages.sh"
+  echo "Part of the arch-install project: nullsequitur@github."
+  echo ""
+  echo "Usage: source verify-packages.sh"
   echo ""
 }
 
@@ -18,15 +22,16 @@ if [[ "$1" == "-h" || "$1" == "--help" ]]; then
   return 0 2>/dev/null || exit 0
 fi
 
-# Main verification function
+# Main Verification Function
 _vp_verify_system() {
-  # paths
+  # Setup local scope
+  # Paths
   local _vp_script_path _vp_script_dir _vp_lib_file
   if [ -n "$BASH_SOURCE" ]; then _vp_script_path="${BASH_SOURCE[0]}"; else _vp_script_path="$0"; fi
   _vp_script_dir="$(cd "$(dirname "$_vp_script_path")" && pwd)"
   _vp_lib_file="$_vp_script_dir/package-lists.sh"
 
-  # colors
+  # Colors
   local BOLD="\e[1m" RESET="\e[0m" GREEN="\e[32m" RED="\e[31m" BLUE="\e[34m" YELLOW="\e[33m"
 
   # Call the parser
@@ -89,7 +94,7 @@ _vp_verify_system() {
   local misplaced_aur=0
   local pkg pkg_info ret actual_repo
 
-  # Verify official packages
+  # Verify Official Packages
   if [[ $count_off -gt 0 ]]; then
     for pkg in "${check_off[@]}"; do
       if ! pacman -Si "$pkg" &>/dev/null; then
@@ -99,10 +104,11 @@ _vp_verify_system() {
     done
   fi
 
-  # Verify AUR packages
+  # Verify AUR Packages
   if [[ $count_aur -gt 0 ]]; then
     if command -v yay &>/dev/null; then
       for pkg in "${check_aur[@]}"; do
+        # Force Locale C to ensure 'Repository' keyword is English
         pkg_info=$(LC_ALL=C yay -Si "$pkg" 2>/dev/null)
         ret=$?
 
@@ -110,9 +116,9 @@ _vp_verify_system() {
           echo -e "  ${RED}[MISSING]${RESET} $pkg (AUR)"
           ((missing_aur++))
         else
-          # Check repository field
+          # Check Repository field
           if echo "$pkg_info" | command grep -qi "^Repository[[:space:]]*:[[:space:]]*aur"; then
-            : # success
+            : # Success
           else
             actual_repo=$(echo "$pkg_info" | command grep -i "^Repository" | awk -F: '{print $2}' | xargs)
             echo -e "  ${RED}[MISPLACED]${RESET} $pkg (Tag: AUR -> Found: $actual_repo)"
@@ -125,7 +131,7 @@ _vp_verify_system() {
     fi
   fi
 
-  # Summary report
+  # Summary Report
   echo ""
   echo "-----------------------------------"
   local failed=0
@@ -140,7 +146,7 @@ _vp_verify_system() {
     failed=1
   fi
 
-  # AUR report
+  # AUR Report
   if [[ $count_aur -eq 0 ]]; then
     echo -e "AUR:                    ${YELLOW}N/A (None selected)${RESET}"
   elif command -v yay &>/dev/null; then
@@ -154,7 +160,7 @@ _vp_verify_system() {
 
       local IFS=","
       local err_str="${msg_parts[*]}"
-      unset IFS
+      unset IFS # Paranoid Fix: Reset IFS to system default
 
       echo -e "AUR:                    ${RED}$err_str${RESET}"
       failed=1
@@ -168,6 +174,7 @@ _vp_verify_system() {
   if [[ $failed -eq 0 ]]; then return 0; else return 1; fi
 }
 
+# Execute
 _vp_verify_system
 _vp_ret=$?
 
@@ -175,7 +182,7 @@ _vp_ret=$?
 unset -f _vp_show_help
 unset -f _vp_verify_system
 
-# Safe exit (Return if sourced, Exit if executed)
+# Safe Exit (Return if sourced, Exit if executed)
 if [[ "${BASH_SOURCE[0]}" != "${0}" ]]; then
   return "$_vp_ret"
 else
