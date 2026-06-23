@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# package-lists.sh
+# Parser script
+# Part of the arch-install project:  nullsequitur@github
 
 # Help function
 _pl_show_help() {
@@ -6,18 +9,18 @@ _pl_show_help() {
   echo ""
   echo "A parser that manipulates the packages database packages.dat into arrays."
   echo ""
-  echo "Part of the arch-install project [namehere]@github"
+  echo "Part of the arch-install project: nullsequitur@github."
   echo ""
   echo "Usage: source package-lists.sh"
   echo ""
-  echo "The user chooses the maximum level of the package lists created (stackable):"
+  echo "The user chooses the maximum level of the package arrays created (stackable):"
   echo ""
   echo "    Level 1 -> Bootstrap level"
   echo "    Level 2 -> Console (TTY)"
   echo "    Level 3 -> Wayland interface (GUI)"
   echo "    Level 4 -> Complete package list"
   echo ""
-  echo "and (optionally) to include admin tools on top of the stackable list."
+  echo "Admin tools can optionally be included on the arrays as well."
   echo ""
 }
 
@@ -50,7 +53,7 @@ _pl_generate_package_lists() {
     echo "------------------------------------------------"
     echo "Select Installation Level:"
     echo "  [1] Bootstrap Level"
-    echo "  [2] TTY Workhorse"
+    echo "  [2] Console Level"
     echo "  [3] Wayland GUI"
     echo "  [4] Daily Driver"
     echo "------------------------------------------------"
@@ -65,7 +68,7 @@ _pl_generate_package_lists() {
 
     if [[ "$_pl_input" =~ ^[Yy]$ ]]; then _pl_include_lvl0="Y"; else _pl_include_lvl0="N"; fi
   else
-    # Default to Level 2 (TTY) without Admin Tools
+    # Defaults to Level 2 (Console level) without Admin Tools if not interactive
     _pl_max_prio=2
     _pl_include_lvl0="N"
   fi
