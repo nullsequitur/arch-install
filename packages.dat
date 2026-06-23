@@ -11,35 +11,34 @@ linux-firmware          : official_repos : skip_install : lvl_1  # Firmware file
 
 # Bootloader and Firmware
 intel-ucode             : official_repos : install_this : lvl_1  # Microcode updates for Intel CPUs
-amd-ucode               : official_repos : skip_install : lvl_1  # Microcode updates for AMD CPUs
+amd-ucode               : official_repos : install_this : lvl_1  # Microcode updates for AMD CPUs
 efibootmgr              : official_repos : install_this : lvl_1  # Tool to manage EFI boot entries (for systemd-boot)
-grub                    : official_repos : skip_install : lvl_2  # GRUB bootloader (Alternative)
+grub                    : official_repos : install_this : lvl_2  # GRUB bootloader
 
 # Login Display Manager
 greetd                  : official_repos : install_this : lvl_2  # A minimal and flexible login daemon
 greetd-tuigreet         : official_repos : install_this : lvl_2  # A console UI greeter for greetd
-sysc-greet              : aur_repository : skip_install : lvl_2  # Graphical console greeter for greetd with ASCII art and themes
+sysc-greet              : aur_repository : skip_install : lvl_3  # Graphical console greeter for greetd with ASCII art and themes
 
 # Wayland Core/Utilities and X Server Compatibility
-hyprland                : official_repos : install_this : lvl_2  # A dynamic tiling Wayland compositor based on wlroots
-xorg-xwayland           : official_repos : install_this : lvl_2  # Xwayland X server (Correct package name)
-wl-clipboard            : official_repos : install_this : lvl_2  # Command-line copy/paste utilities for Wayland
-cliphist                : official_repos : install_this : lvl_2  # A clipboard history manager for Wayland
-grim                    : official_repos : install_this : lvl_2  # A screenshot utility for Wayland
-slurp                   : official_repos : install_this : lvl_2  # A utility to select a region on a Wayland compositor
-swappy                  : official_repos : install_this : lvl_2  # A Wayland native snapshot editing tool, inspired by Snappy on macOS
-wf-recorder             : official_repos : install_this : lvl_2  # A utility for screen recording of wlroots-based compositors
-hyprpicker              : official_repos : install_this : lvl_2  # A wlroots-compatible color picker for Hyprland
-hyprlock                : official_repos : install_this : lvl_2  # Hyprland's GPU-accelerated screen locker
+hyprland                : official_repos : install_this : lvl_3  # A dynamic tiling Wayland compositor based on wlroots
+xorg-xwayland           : official_repos : install_this : lvl_3  # Xwayland X server (Correct package name)
+wl-clipboard            : official_repos : install_this : lvl_3  # Command-line copy/paste utilities for Wayland
+cliphist                : official_repos : install_this : lvl_3  # A clipboard history manager for Wayland
+grim                    : official_repos : install_this : lvl_3  # A screenshot utility for Wayland
+slurp                   : official_repos : install_this : lvl_3  # A utility to select a region on a Wayland compositor
+swappy                  : official_repos : install_this : lvl_3  # A Wayland native snapshot editing tool, inspired by Snappy on macOS
+wf-recorder             : official_repos : install_this : lvl_3  # A utility for screen recording of wlroots-based compositors
+hyprpicker              : official_repos : install_this : lvl_3  # A wlroots-compatible color picker for Hyprland
+hyprlock                : official_repos : install_this : lvl_3  # Hyprland's GPU-accelerated screen locker
 wshowkeys-git           : aur_repository : skip_install : lvl_3  # Displays keys being pressed on a Wayland session
-arch-install-scripts    : official_repos : install_this : lvl_2  # Scripts for Arch Linux installation (pacstrap, arch-chroot)
 
 # Graphic and Input Drivers
-mesa                    : official_repos : install_this : lvl_2  # An open-source implementation of the OpenGL specification
-libinput                : official_repos : install_this : lvl_2  # Generic input event library for Wayland
-xf86-input-libinput     : official_repos : install_this : lvl_2  # X.Org libinput driver (for XWayland)
-vulkan-radeon           : official_repos : skip_install : lvl_2  # Radeon's Vulkan mesa driver
-vulkan-intel            : official_repos : skip_install : lvl_2  # Intel's Vulkan mesa driver
+mesa                    : official_repos : install_this : lvl_3  # An open-source implementation of the OpenGL specification
+libinput                : official_repos : install_this : lvl_3  # Generic input event library for Wayland
+xf86-input-libinput     : official_repos : install_this : lvl_3  # X.Org libinput driver (for XWayland)
+vulkan-radeon           : official_repos : skip_install : lvl_3  # Radeon's Vulkan mesa driver
+vulkan-intel            : official_repos : skip_install : lvl_3  # Intel's Vulkan mesa driver
 nvidia-dkms             : official_repos : skip_install : lvl_2  # NVIDIA DKMS driver (Proprietary)
 
 # Core System Utilities and Daemons
@@ -58,8 +57,8 @@ zsh-history-substring-search : official_repos : install_this : lvl_2  # Search h
 starship                     : official_repos : install_this : lvl_2  # The minimal, blazing-fast, and infinitely customizable prompt for any shell
 
 # Terminal Emulators
-kitty                   : official_repos : install_this : lvl_2  # A fast, feature-rich, GPU based terminal emulator
-foot                    : official_repos : install_this : lvl_2  # A fast, lightweight and minimalistic Wayland terminal emulator
+kitty                   : official_repos : install_this : lvl_3  # A fast, feature-rich, GPU based terminal emulator
+foot                    : official_repos : install_this : lvl_3  # A fast, lightweight and minimalistic Wayland terminal emulator
 tmux                    : official_repos : skip_install : lvl_2  # A terminal multiplexer
 
 # Compilers and Development Toolkit
@@ -84,14 +83,15 @@ pacman-contrib          : official_repos : install_this : lvl_2  # Contributed s
 pkgfile                 : official_repos : install_this : lvl_2  # A pacman .files metadata explorer
 pkgstats                : official_repos : skip_install : lvl_3  # Submit a list of installed packages to the Arch Linux project
 informant               : aur_repository : skip_install : lvl_3  # An Arch Linux News reader and pacman hook
+arch-install-scripts    : official_repos : install_this : lvl_2  # Scripts for Arch Linux installation (pacstrap, arch-chroot)
 
 # Theming and Aesthetics
-python-pywal16          : aur_repository : install_this : lvl_2  # Generate and change color-schemes on the fly (fork that uses 16 colors)
-wpgtk                   : aur_repository : skip_install : lvl_2  # A GUI for pywal with theme managing and editing
-swww                    : official_repos : install_this : lvl_2  # A Wayland wallpaper daemon, with support for animated GIFs
-awww-git                : aur_repository : skip_install : lvl_2  # Efficient animated wallpaper daemon for Wayland, controlled at runtime
-imagemagick             : official_repos : install_this : lvl_2  # An image viewing/manipulation program
-quickshell              : official_repos : install_this : lvl_2  # A Wayland shell and widget toolkit
+python-pywal16          : aur_repository : install_this : lvl_3  # Generate and change color-schemes on the fly (fork that uses 16 colors)
+wpgtk                   : aur_repository : skip_install : lvl_3  # A GUI for pywal with theme managing and editing
+swww                    : official_repos : install_this : lvl_3  # A Wayland wallpaper daemon, with support for animated GIFs
+awww-git                : aur_repository : skip_install : lvl_3  # Efficient animated wallpaper daemon for Wayland, controlled at runtime
+imagemagick             : official_repos : install_this : lvl_3  # An image viewing/manipulation program
+quickshell              : official_repos : install_this : lvl_3  # A Wayland shell and widget toolkit
 
 # Sound and Audio
 pipewire                : official_repos : install_this : lvl_2  # Low-latency audio/video server
@@ -108,18 +108,18 @@ network-manager-applet  : official_repos : install_this : lvl_1  # Applet for ma
 iwd                     : official_repos : install_this : lvl_1  # Wireless daemon for Linux
 curl                    : official_repos : install_this : lvl_1  # An URL retrieval utility and library
 wget                    : official_repos : install_this : lvl_1  # Network utility to retrieve files from the Web
-qutebrowser             : official_repos : install_this : lvl_2  # A keyboard-driven, vim-like browser based on PyQt5 and QtWebEngine
-speedtest-cli           : official_repos : install_this : lvl_3  # Command line interface for testing internet bandwidth using speedtest.net
+qutebrowser             : official_repos : install_this : lvl_3  # A keyboard-driven, vim-like browser based on PyQt5 and QtWebEngine
+speedtest-cli           : official_repos : install_this : lvl_2  # Command line interface for testing internet bandwidth using speedtest.net
 firefox                 : official_repos : install_this : lvl_4  # Standalone web browser from mozilla.org
-elinks                  : official_repos : skip_install : lvl_4  # An advanced and well-established feature-rich text mode web browser
-w3m                     : official_repos : skip_install : lvl_4  # Text-based Web browser as well as pager
+elinks                  : official_repos : skip_install : lvl_2  # An advanced and well-established feature-rich text mode web browser
+w3m                     : official_repos : skip_install : lvl_2  # Text-based Web browser as well as pager
 
 # File Managers and Utilities
 yazi                    : official_repos : install_this : lvl_2  # A blazing fast terminal file manager, written in Rust
 ffmpegthumbnailer       : official_repos : install_this : lvl_2  # Lightweight video thumbnailer that can be used by file managers
 pcmanfm-qt              : official_repos : install_this : lvl_4  # Lightweight Qt file manager (replaces Nemo/Nautilus, shares Qt deps)
 gvfs                    : official_repos : install_this : lvl_2  # Virtual filesystem implementation for GIO
-gparted                 : official_repos : install_this : lvl_2  # A free, open source, and cross-platform media player (Essential GUI)
+gparted                 : official_repos : install_this : lvl_3  # A free, open source, and cross-platform media player (Essential GUI)
 dosfstools              : official_repos : install_this : lvl_2  # DOS filesystem utilities
 ntfs-3g                 : official_repos : install_this : lvl_2  # NTFS filesystem driver and utilities
 exfatprogs              : official_repos : install_this : lvl_2  # Modern exFAT filesystem utilities (for USBs/SD cards)
@@ -138,12 +138,12 @@ code                    : official_repos : skip_install : lvl_4  # The Open Sour
 git                     : official_repos : install_this : lvl_1  # The fast distributed version control system
 
 # Document Apps and Utilities
-zathura                 : official_repos : install_this : lvl_2  # Minimalistic document viewer
-zathura-pdf-mupdf       : official_repos : install_this : lvl_2  # PDF support for Zathura (using MuPDF)
-zathura-cb              : official_repos : install_this : lvl_2  # Adds comic book support to zathura
-zathura-djvu            : official_repos : install_this : lvl_2  # DjVu support for Zathura
+zathura                 : official_repos : install_this : lvl_3  # Minimalistic document viewer
+zathura-pdf-mupdf       : official_repos : install_this : lvl_3  # PDF support for Zathura (using MuPDF)
+zathura-cb              : official_repos : install_this : lvl_3  # Adds comic book support to zathura
+zathura-djvu            : official_repos : install_this : lvl_3  # DjVu support for Zathura
 zathura-ps              : official_repos : skip_install : lvl_3  # PostScript support
-djvulibre               : official_repos : install_this : lvl_2  # Suite to create, manipulate and view DjVu documents
+djvulibre               : official_repos : install_this : lvl_3  # Suite to create, manipulate and view DjVu documents
 sioyek                  : aur_repository : install_this : lvl_3  # A PDF viewer designed for reading academic papers and technical books
 pandoc-cli              : official_repos : install_this : lvl_3  # Conversion between markup formats
 pdfpc                   : official_repos : install_this : lvl_3  # pdf presentation console
@@ -182,7 +182,7 @@ numix-circle-icon-theme-git : aur_repository : skip_install : lvl_3  # Circle ic
 
 # System Utilities
 btop                    : official_repos : install_this : lvl_2  # A modern and colorful TUI terminal-based resource monitor
-polkit-kde-agent        : official_repos : install_this : lvl_2  # A Polkit authentication agent for KDE (Works for Qt)
+polkit-kde-agent        : official_repos : install_this : lvl_3  # A Polkit authentication agent for KDE (Works for Qt)
 acpi                    : official_repos : install_this : lvl_2  # Client for battery, power, and thermal readings
 pamixer                 : official_repos : install_this : lvl_2  # Pulseaudio command line mixer (for volume keybinds)
 pulsemixer              : official_repos : install_this : lvl_2  # CLI and TUI mixer for PulseAudio and PipeWire
@@ -192,14 +192,14 @@ fd                      : official_repos : install_this : lvl_2  # Simple, fast 
 plocate                 : official_repos : install_this : lvl_2  # Alternative to locate, faster and compatible with mlocate's database
 usbutils                : official_repos : install_this : lvl_2  # USB Device Utilities
 zbar                    : official_repos : install_this : lvl_2  # Application and library for reading bar codes from various sources
-CoBang                  : aur_repository : install_this : lvl_2  # A simple QR-code scanner desktop application for Wayland
+CoBang                  : aur_repository : install_this : lvl_3  # A simple QR-code scanner desktop application for Wayland
 battop                  : aur_repository : skip_install : lvl_3  # Interactive batteries viewer
 
 # Bluetooth Utilities
 bluez                   : official_repos : install_this : lvl_2  # Daemons for the bluetooth protocol stack
 bluez-utils             : official_repos : install_this : lvl_2  # Development and debugging utilities for the bluetooth protocol stack
-blueman                 : official_repos : install_this : lvl_2  # GTK+ Bluetooth Manager (Backup GUI)
 bluetuith               : aur_repository : install_this : lvl_2  # Provides a Bluetooth manager via a Terminal User Interface
+blueman                 : official_repos : install_this : lvl_3  # GTK+ Bluetooth Manager (Backup GUI)
 
 # Media
 nsxiv                   : official_repos : install_this : lvl_3  # Simple (suckless) X image viewer
