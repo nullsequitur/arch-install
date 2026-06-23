@@ -1,3 +1,50 @@
+#=======================================================================================#
+#                                                                                       #
+#  packages.dat                                                                         #
+#  The complete package database                                                        #
+#                                                                                       #
+#  Part of the arch-install project:  nullsequitur@github                               #
+#                                                                                       #
+#---------------------------------------------------------------------------------------#
+#                                                                                       #
+#  FORMAT RULES:                                                                        #
+#  This data file follows a strict format. The colon, :, acts as the separator.         #
+#  Whitespace around colons is ignored by the parser.                                   #
+#                                                                                       #
+#  SYNTAX:                                                                              #
+#  package-name : REPOSITORY_TAG : STATUS_TAG : PRIORITY_TAG  # Package Description     #
+#                                                                                       #
+#---------------------------------------------------------------------------------------#
+#                                                                                       #
+#  VALID TAGS:                                                                          #
+#                                                                                       #
+#  REPOSITORY_TAG  ->  official_repos, aur_repository                                   #
+#  STATUS_TAG      ->  install_this,   skip_install                                     #
+#  PRIORITY_TAG    ->  lvl_n (where n = 0, 1, 2, 3, 4)                                  #
+#                                                                                       #
+#---------------------------------------------------------------------------------------#
+#                                                                                       #
+#  LEVELS OF INSTALLATION:                                                              #
+#                                                                                       #
+#  -- lvl_0 -> "Admin recovery tools"                                                   #
+#              Optional recovery and installation tools.                                #
+#              Recommended for a portable installation.                                 #
+#                                                                                       #
+#  -- lvl_1 -> "Bootstrap level"                                                        #
+#              Packages commonly installed during the pacstrap phase.                   #
+#                                                                                       #
+#  -- lvl_2 -> "TTY level"                                                              #
+#              For a complete console system (no graphics).                             #
+#                                                                                       #
+#  -- lvl_3 -> "Wayland GUI level"                                                      #
+#              A complete light-weight Wayland experience using Hyprland.               #
+#                                                                                       #
+#  -- lvl_4 -> "All-in level"                                                           #
+#              Heavier packages, backup packages, etc.                                  #
+#                                                                                       #
+#=======================================================================================#
+
+
 ### Package list
 
 # Base System and Kernels
